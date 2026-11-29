@@ -20,11 +20,9 @@ On Linux x86_64, install the 0.0.1-beta.0 standalone binary with the curl comman
 
 - README.md: overview, installation, features, and privacy.
 - docs/guide.md: controls and session data behavior.
-- docs/demo.md: isolated fictional fixture and media reproduction.
 - docs/releasing.md: standalone binary build, checksum, and GitHub Release process.
-- scripts/create-demo-data.js: generated fictional Codex and Claude Code sessions.
 - LICENSE: MIT license.
 
 ## Data handling
 
-Session files are read only. Codex logs may record a Git branch, remote, and commit. Claude Code logs may record a branch. When a log lacks a remote, the viewer may read the current checkout's origin and labels it as current information. Media in docs/media/ uses fictional data only.
+Session files are read only. Codex logs may record a Git branch, remote, and commit. Claude Code logs may record a branch. When a log lacks a remote, the viewer may read the current checkout's origin and labels it as current information. The GIFs in docs/media/ show fictional sessions only.

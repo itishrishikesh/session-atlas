@@ -2,8 +2,6 @@
 
 Session Atlas is a command line tool that opens a local, interactive graph of **Codex** and **Claude Code** sessions. Browse conversations across folders, search by title or Git branch, zoom into session details, and rearrange individual nodes like a knowledge graph. It runs on your computer and reads your existing session files.
 
-![Graph only view of fictional Codex and Claude Code sessions grouped by folder](docs/media/graph-only.png)
-
 ### Graph tour and zoom
 
 ![Animated graph zooming into fictional session details](docs/media/graph-tour.gif)
@@ -12,9 +10,7 @@ Session Atlas is a command line tool that opens a local, interactive graph of **
 
 ![Animated session node being dragged while its link and nearby nodes respond](docs/media/drag-node.gif)
 
-[Session detail screenshot](docs/media/session-detail.png) · [Colorful close up](docs/media/zoom-detail.png)
-
-All screenshots and GIFs use [fictional demo sessions](scripts/create-demo-data.js). No personal session data is included.
+Both GIFs show fictional sessions. No personal session data is included.
 
 ## Quick start
 
@@ -44,7 +40,7 @@ By default, the tool reads Codex sessions from `${CODEX_HOME:-~/.codex}/sessions
 - **Find context:** Filter by Codex or Claude Code. Search titles, working folders, branches, and repository names. Copy any displayed working path with its adjacent icon.
 - **Inspect Git:** See recorded branch, commit, repository URL, and GitHub link where available. When a session has no recorded remote, Session Atlas labels the current checkout's origin as current information.
 
-See the [usage guide](docs/guide.md) for controls and data handling. The [demo guide](docs/demo.md) explains how to run the fictional data and reproduce the media.
+See the [usage guide](docs/guide.md) for controls and data handling.
 
 ## Local data and privacy
 
@@ -58,3 +54,5 @@ npm start -- --no-open
 ```
 
 The app has no runtime dependencies. `src/sessions.js` discovers and parses sessions, `src/server.js` serves the local API and static UI, and `public/` contains the graph. See [release guide](docs/releasing.md) for the binary build and GitHub Release process. Licensed under [MIT](LICENSE).
+
+This repository was generated using Codex (GPT-6-sol, medium reasoning).

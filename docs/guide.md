@@ -32,4 +32,4 @@ The viewer does not modify session files. A refresh reads new and changed `.json
 
 ## Privacy
 
-The server listens only on loopback and serves assets locally. A GitHub repository link opens that site only when you click it. Session logs can contain private prompts, code, and tool inputs; use the [fictional demo fixture](demo.md) for screenshots and recordings.
+The server listens only on loopback and serves assets locally. A GitHub repository link opens that site only when you click it. Session logs can contain private prompts, code, and tool inputs; review any recordings before sharing them.
