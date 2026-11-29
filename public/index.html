@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local interactive graph viewer for Codex and Claude Code sessions. Explore conversations, folders, and Git context on your computer.">
+  <title>Session Atlas — Codex and Claude Code session graph</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="brand"><div class="brand-icon">✳</div><div><strong>SESSION ATLAS</strong><small>YOUR LOCAL WORKSPACE</small></div></header>
+      <div class="sidebar-body">
+        <div class="eyebrow">EXPLORE</div>
+        <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search sessions or projects" autocomplete="off"><kbd>/</kbd></label>
+        <div class="filter-title">SOURCE <span id="source-count"></span></div>
+        <div class="filters">
+          <button class="filter active" data-provider="all"><span class="filter-dot all"></span> All sessions <span id="all-count">0</span></button>
+          <button class="filter" data-provider="codex"><span class="filter-dot codex"></span> Codex <span id="codex-count">0</span></button>
+          <button class="filter" data-provider="claude"><span class="filter-dot claude"></span> Claude Code <span id="claude-count">0</span></button>
+        </div>
+        <div class="filter-title projects-heading">PROJECTS <span id="project-count">0</span></div>
+        <div id="project-list" class="project-list"></div>
+      </div>
+      <footer class="sidebar-footer"><span class="live-dot"></span> Local only <span class="footer-sep">·</span> Read only</footer>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb">Overview <span>/</span> <strong>Session graph</strong></div><div class="top-actions"><span id="updated-label">Local session files</span><button id="refresh" class="icon-button" title="Rescan session files">↻</button></div></header>
+      <div class="content">
+        <div class="page-heading"><div><div class="eyebrow accent">WORKSPACE OVERVIEW</div><h1>Session graph<span class="heading-period">.</span></h1><p>Explore how your conversations connect across projects and tools.</p></div><div class="heading-actions"><button id="fit" class="secondary-button">⊡ <span>Fit graph</span></button></div></div>
+        <div class="stats"><div class="stat"><span>TOTAL SESSIONS</span><strong id="stat-sessions">0</strong><small>Across this computer</small></div><div class="stat"><span>PROJECTS</span><strong id="stat-projects">0</strong><small>Unique working directories</small></div><div class="stat"><span>CODEX</span><strong id="stat-codex">0</strong><small>OpenAI sessions</small></div><div class="stat"><span>CLAUDE CODE</span><strong id="stat-claude">0</strong><small>Anthropic sessions</small></div></div>
+        <div class="graph-shell"><div class="graph-toolbar"><div class="graph-title"><span class="graph-live"></span><strong>CONNECTION MAP</strong><span class="graph-hint">A living map of your local sessions</span></div><div class="graph-options"><button id="folder-toggle" class="graph-option" type="button" aria-pressed="true" title="Group sessions by working folder"><span class="option-icon">▱</span> Folder groups</button><button id="theme-toggle" class="graph-option" type="button" aria-pressed="false" title="Switch between dark and colorful themes"><span class="option-icon">◉</span> <span id="theme-name">Colorful theme</span></button><div class="graph-legend"><span><i class="legend-dot project"></i> Folder</span><span><i class="legend-dot codex"></i> Codex</span><span><i class="legend-dot claude"></i> Claude</span></div></div></div><div class="graph-area"><canvas id="graph" aria-label="Animated graph of folders and sessions"></canvas><div id="empty" class="empty" hidden><strong>No sessions found</strong><p>Session files will appear here when Codex or Claude Code writes them. Check the configured paths in the CLI.</p></div><div class="graph-controls"><button id="zoom-in" title="Zoom in">+</button><button id="zoom-out" title="Zoom out">−</button><button id="reset-view" title="Fit graph">⌗</button><button id="graph-only" title="Graph only view" aria-label="Graph only view" aria-pressed="false">▣</button><button id="fullscreen" title="Full screen graph" aria-label="Full screen graph" aria-pressed="false">⛶</button></div><div class="graph-tip">Drag a node to move it <span>·</span> Drag space to pan <span>·</span> Zoom in for details</div></div></div>
+        <div class="bottom-note"><span>✳</span> Select a project or session to see its context. Session content never leaves this machine.</div>
+      </div>
+    </main>
+    <aside id="detail" class="detail" aria-label="Session details" hidden><div class="detail-head"><span id="detail-kind">SESSION</span><button id="close-detail" aria-label="Close details">×</button></div><div id="detail-body"></div></aside>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

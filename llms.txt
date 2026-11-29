@@ -1,0 +1,29 @@
+# Session Atlas
+
+Session Atlas is an MIT licensed, local command line tool and browser UI for exploring Codex and Claude Code session history as an interactive graph. It runs on Node.js 20 or newer. The server binds to 127.0.0.1 and does not upload session content.
+
+## Start
+
+Clone the repository, run `npm install -g .`, then run `session-atlas`. The local UI opens at http://127.0.0.1:4317. Use `--no-open`, `--port`, `--codex-dir`, and `--claude-dir` to customize startup.
+
+## Main capabilities
+
+- Discover JSONL sessions from Codex and Claude Code.
+- Group sessions by working folder or use a flat graph.
+- Drag each node individually, pan the canvas, and zoom to reveal session metadata.
+- Use Graph only and browser Full screen views.
+- Search titles, folders, Git branches, and repository names.
+- Inspect readable conversation events, Git metadata, and GitHub repository links.
+- Copy working directory paths.
+
+## Documentation
+
+- README.md: overview, installation, features, and privacy.
+- docs/guide.md: controls and session data behavior.
+- docs/demo.md: isolated fictional fixture and media reproduction.
+- scripts/create-demo-data.js: generated fictional Codex and Claude Code sessions.
+- LICENSE: MIT license.
+
+## Data handling
+
+Session files are read only. Codex logs may record a Git branch, remote, and commit. Claude Code logs may record a branch. When a log lacks a remote, the viewer may read the current checkout's origin and labels it as current information. Media in docs/media/ uses fictional data only.
