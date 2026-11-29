@@ -52,7 +52,6 @@ if (projects.length !== 3 || projects.some(project => !project.startsWith('/demo
 
 let frame = 0;
 async function tour() { await capture(`${tourFrames}/${String(frame++).padStart(3, '0')}.png`); await wait(60); }
-await capture(`${media}/overview.png`);
 for (let i = 0; i < 12; i++) await tour();
 await evaluate("document.querySelector('#graph-only').click()");
 await wait(250);
@@ -92,4 +91,4 @@ for (let i = 0; i < 30; i++) {
 await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: start.x + 230, y: start.y + 115, button: 'left', clickCount: 1 });
 for (let i = 0; i < 12; i++) await drag();
 socket.close();
-console.log('Captured fictional screenshots and video frames. Encode the frames with ffmpeg as described in docs/demo.md.');
+console.log('Captured fictional screenshots and GIF frames. Encode the frames with ffmpeg as described in docs/demo.md.');

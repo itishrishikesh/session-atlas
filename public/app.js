@@ -3,7 +3,9 @@ const canvas = $('#graph');
 const ctx = canvas.getContext('2d');
 const savedTheme = localStorage.getItem('session-atlas-theme');
 const savedGroups = localStorage.getItem('session-atlas-folder-groups');
-const state = { data: { projects: [], sessions: [] }, provider: 'all', query: '', project: '', nodes: [], groups: [], positions: { grouped: new Map(), flat: new Map() }, camera: { x: 0, y: 0, scale: 1 }, pointer: null, hovered: null, selected: null, theme: savedTheme === 'colorful' ? 'colorful' : 'dark', folderGroups: savedGroups !== 'false' };
+const savedGravity = localStorage.getItem('session-atlas-gravity');
+const gravity = savedGravity === null ? 45 : Math.max(0, Math.min(100, Number(savedGravity) || 0));
+const state = { data: { projects: [], sessions: [] }, provider: 'all', query: '', project: '', nodes: [], groups: [], positions: { grouped: new Map(), flat: new Map() }, camera: { x: 0, y: 0, scale: 1 }, pointer: null, hovered: null, selected: null, gravity, theme: savedTheme === 'colorful' ? 'colorful' : 'dark', folderGroups: savedGroups !== 'false' };
 const darkColors = { codex: '#56c4e8', claude: '#ef9a6c', project: '#b9a2fa' };
 const rainbow = ['#ff648c', '#ffae5c', '#f7dd67', '#61dca6', '#5ac9f1', '#8da6ff', '#c58cff', '#fa8ed3'];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -52,7 +54,8 @@ function layout() {
       const angle = index * 2.399963229728653;
       const radius = 29 * Math.sqrt(index + 1);
       const saved = state.positions.flat.get(session.id);
-      return { type: 'session', id: session.id, project: session.project, x: saved?.x ?? Math.cos(angle) * radius, y: saved?.y ?? Math.sin(angle) * radius, r: 7, phase: index * 1.73, colorIndex: index % rainbow.length, session };
+      const homeX = Math.cos(angle) * radius, homeY = Math.sin(angle) * radius;
+      return { type: 'session', id: session.id, project: session.project, x: saved?.x ?? homeX, y: saved?.y ?? homeY, homeX, homeY, vx: 0, vy: 0, r: 7, phase: index * 1.73, colorIndex: index % rainbow.length, session };
     });
     $('#empty').hidden = sessions.length > 0;
     fit();
@@ -71,12 +74,12 @@ function layout() {
     const rings = Math.ceil(list.length / 16);
     const boundary = 112 + Math.max(0, rings - 1) * 42;
     groups.push({ id: project, x, y, rx: boundary + 24, ry: boundary + 28, colorIndex: index });
-    nodes.push({ type: 'project', id: project, x, y, r: 17, phase: index * 1.83, colorIndex: index, label: project.split('/').pop() || project, count: list.length });
+    nodes.push({ type: 'project', id: project, x, y, homeX: x, homeY: y, vx: 0, vy: 0, r: 17, phase: index * 1.83, colorIndex: index, label: project.split('/').pop() || project, count: list.length });
     list.forEach((session, i) => {
       const ring = Math.floor(i / 16), within = i % 16, count = Math.min(16, list.length - ring * 16);
       const angle = (within / count) * Math.PI * 2 - Math.PI / 2 + ring * 0.2;
       const radius = 83 + ring * 42;
-      nodes.push({ type: 'session', id: session.id, project, x: x + Math.cos(angle) * radius, y: y + Math.sin(angle) * radius, r: 8.5, phase: i * 1.39 + index * 2.4, colorIndex: index, session });
+      nodes.push({ type: 'session', id: session.id, project, x: x + Math.cos(angle) * radius, y: y + Math.sin(angle) * radius, restLength: radius, vx: 0, vy: 0, r: 8.5, phase: i * 1.39 + index * 2.4, colorIndex: index, session });
     });
   });
   for (const node of nodes) { const saved = state.positions.grouped.get(node.id); if (saved) { node.x = saved.x; node.y = saved.y; } }
@@ -101,8 +104,63 @@ function dragNode(target, clientX, clientY, offsetX, offsetY) {
   const positions = state.positions[state.folderGroups ? 'grouped' : 'flat'];
   target.x = (clientX - rect.left - offsetX - state.camera.x) / state.camera.scale;
   target.y = (clientY - rect.top - offsetY - state.camera.y) / state.camera.scale;
+  target.vx = 0; target.vy = 0;
   positions.set(target.id, { x: target.x, y: target.y });
   if (state.folderGroups) updateGroupBounds(target.type === 'project' ? target.id : target.project);
+}
+function tickPhysics(elapsed) {
+  if (!state.gravity || reducedMotion.matches || !state.nodes.length) return;
+  const step = Math.min(2, Math.max(0.25, elapsed / 32));
+  const strength = state.gravity / 100;
+  const dragged = state.pointer?.moved ? state.pointer.target?.id : null;
+  const forces = new Map(state.nodes.map(node => [node.id, { x: 0, y: 0 }]));
+  const roots = new Map(state.nodes.filter(node => node.type === 'project').map(node => [node.id, node]));
+  for (const node of state.nodes) {
+    const force = forces.get(node.id);
+    if (node.type === 'project' || !state.folderGroups) {
+      force.x += (node.homeX - node.x) * 0.0025 * strength;
+      force.y += (node.homeY - node.y) * 0.0025 * strength;
+    } else {
+      const root = roots.get(node.project);
+      if (!root) continue;
+      const dx = node.x - root.x, dy = node.y - root.y;
+      const distance = Math.max(1, Math.hypot(dx, dy));
+      const pull = (distance - node.restLength) * 0.008 * strength;
+      force.x -= dx / distance * pull; force.y -= dy / distance * pull;
+      const rootForce = forces.get(root.id);
+      rootForce.x += dx / distance * pull * 0.16; rootForce.y += dy / distance * pull * 0.16;
+    }
+  }
+  const buckets = new Map();
+  for (const node of state.nodes) {
+    const key = state.folderGroups ? node.project || node.id : 'flat';
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(node);
+  }
+  for (const nodes of buckets.values()) for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const a = nodes[i], b = nodes[j];
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const distance = Math.max(1, Math.hypot(dx, dy));
+    const wanted = a.type === 'project' || b.type === 'project' ? 58 : state.folderGroups ? 31 : 26;
+    if (distance >= wanted) continue;
+    const push = (wanted - distance) * 0.014 * strength;
+    const ux = distance === 1 ? 1 : dx / distance, uy = distance === 1 ? 0 : dy / distance;
+    forces.get(a.id).x -= ux * push; forces.get(a.id).y -= uy * push;
+    forces.get(b.id).x += ux * push; forces.get(b.id).y += uy * push;
+  }
+  const positions = state.positions[state.folderGroups ? 'grouped' : 'flat'];
+  let moved = false;
+  for (const node of state.nodes) {
+    if (node.id === dragged) continue;
+    const force = forces.get(node.id);
+    node.vx = (node.vx + force.x * step) * Math.pow(0.82, step);
+    node.vy = (node.vy + force.y * step) * Math.pow(0.82, step);
+    if (Math.abs(node.vx) + Math.abs(node.vy) < 0.002) { node.vx = 0; node.vy = 0; continue; }
+    node.x += node.vx * step; node.y += node.vy * step;
+    if (positions.has(node.id)) positions.set(node.id, { x: node.x, y: node.y });
+    moved = true;
+  }
+  if (moved && state.folderGroups) for (const group of state.groups) updateGroupBounds(group.id);
 }
 function fit() {
   const nodes = state.nodes;
@@ -378,6 +436,15 @@ $('#theme-toggle').onclick = () => {
 $('#fit').onclick = $('#reset-view').onclick = () => fit();
 $('#zoom-in').onclick = () => zoomAt(state.camera.scale * 1.25, canvas.clientWidth / 2, canvas.clientHeight / 2);
 $('#zoom-out').onclick = () => zoomAt(state.camera.scale / 1.25, canvas.clientWidth / 2, canvas.clientHeight / 2);
+$('#gravity').value = String(state.gravity);
+$('#gravity-value').textContent = `${state.gravity}%`;
+$('#gravity').oninput = event => {
+  state.gravity = Number(event.target.value);
+  $('#gravity-value').textContent = `${state.gravity}%`;
+  localStorage.setItem('session-atlas-gravity', String(state.gravity));
+  if (!state.gravity) for (const node of state.nodes) { node.vx = 0; node.vy = 0; }
+  draw();
+};
 function syncGraphView() {
   document.body.classList.toggle('graph-only', graphOnly || Boolean(document.fullscreenElement));
   $('#graph-only').setAttribute('aria-pressed', String(graphOnly));
@@ -393,7 +460,7 @@ $('#close-detail').onclick = () => { $('#detail').hidden = true; state.selected 
 new ResizeObserver(resize).observe(canvas);
 let lastFrame = 0;
 function animate(time) {
-  if (!document.hidden && !reducedMotion.matches && time - lastFrame >= 32) { draw(time); lastFrame = time; }
+  if (!document.hidden && !reducedMotion.matches && time - lastFrame >= 32) { tickPhysics(time - lastFrame); draw(time); lastFrame = time; }
   requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);

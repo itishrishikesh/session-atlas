@@ -9,6 +9,7 @@ Session Atlas is a local viewer for Codex and Claude Code session history. Start
 | Drag a session node | Move that session alone; its link follows. |
 | Drag a folder node | Move that folder node alone; sessions stay where they are. |
 | Drag empty graph space | Pan the graph. |
+| Adjust Gravity | Set the strength of folder attraction and node repulsion. At 0, physics is off; at higher values, released nodes settle back toward their group. |
 | Scroll or use `+` and `−` | Zoom; session cards reveal more details as you get closer. |
 | Click a node | Open its detail panel. |
 | Click a folder outline | Open the folder's session list. |
@@ -19,7 +20,7 @@ Session Atlas is a local viewer for Codex and Claude Code session history. Start
 | Click Colorful theme | Change between dark and colorful palettes. |
 | Click the copy icon by a path | Copy the full working directory path. |
 
-Graph only view, folder grouping, and theme choice are saved in the browser. Dragged positions last until you reload the page. Use Fit graph to bring moved nodes back into view; it does not reset their positions.
+Graph only view, folder grouping, theme choice, and gravity strength are saved in the browser. Dragged positions last until you reload the page. Use Fit graph to bring moved nodes back into view; it does not reset their positions. The system's reduced motion setting stops automatic physics and visual drift.
 
 ## What each session contains
 

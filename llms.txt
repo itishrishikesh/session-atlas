@@ -10,7 +10,7 @@ Clone the repository, run `npm install -g .`, then run `session-atlas`. The loca
 
 - Discover JSONL sessions from Codex and Claude Code.
 - Group sessions by working folder or use a flat graph.
-- Drag each node individually, pan the canvas, and zoom to reveal session metadata.
+- Drag each node individually, adjust graph gravity, pan the canvas, and zoom to reveal session metadata.
 - Use Graph only and browser Full screen views.
 - Search titles, folders, Git branches, and repository names.
 - Inspect readable conversation events, Git metadata, and GitHub repository links.

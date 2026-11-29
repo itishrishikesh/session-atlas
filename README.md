@@ -2,11 +2,19 @@
 
 Session Atlas is a command line tool that opens a local, interactive graph of **Codex** and **Claude Code** sessions. Browse conversations across folders, search by title or Git branch, zoom into session details, and rearrange individual nodes like a knowledge graph. It runs on your computer and reads your existing session files.
 
-![Session Atlas showing fictional Codex and Claude Code sessions](docs/media/overview.png)
+![Graph only view of fictional Codex and Claude Code sessions grouped by folder](docs/media/graph-only.png)
 
-**Watch:** [Graph tour and zoom](docs/media/graph-tour.mp4) · [Individual node dragging](docs/media/drag-node.mp4) · [Graph only screenshot](docs/media/graph-only.png) · [Session detail screenshot](docs/media/session-detail.png)
+### Graph tour and zoom
 
-All screenshots and videos use [fictional demo sessions](scripts/create-demo-data.js). No personal session data is included.
+![Animated graph zooming into fictional session details](docs/media/graph-tour.gif)
+
+### Drag a node and watch gravity respond
+
+![Animated session node being dragged while its link and nearby nodes respond](docs/media/drag-node.gif)
+
+[Session detail screenshot](docs/media/session-detail.png) · [Colorful close up](docs/media/zoom-detail.png)
+
+All screenshots and GIFs use [fictional demo sessions](scripts/create-demo-data.js). No personal session data is included.
 
 ## Quick start
 
@@ -28,7 +36,7 @@ By default, the tool reads Codex sessions from `${CODEX_HOME:-~/.codex}/sessions
 
 ## Explore the session graph
 
-- **Move individual nodes:** Grab a session or folder node and drag it. Only that node moves; its connections stretch and the folder outline follows its members. Drag empty graph space to pan.
+- **Move individual nodes:** Grab a session or folder node and drag it. Only that node follows your pointer; its connections stretch and nearby nodes respond. Adjust the Gravity slider to control how strongly nodes pull toward their folder and repel close neighbors. Set it to 0 to stop the physics pull. Drag empty graph space to pan.
 - **Zoom into details:** Session titles appear first, then cards with dates and activity, then Git branch and repository names. Click a node for the conversation and full metadata.
 - **Choose a view:** Toggle folder outlines, switch between dark and colorful themes, use Graph only to fill the window, or enter browser Full screen. Motion honors your reduced motion setting.
 - **Find context:** Filter by Codex or Claude Code. Search titles, working folders, branches, and repository names. Copy any displayed working path with its adjacent icon.
