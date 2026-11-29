@@ -18,14 +18,14 @@ All screenshots and GIFs use [fictional demo sessions](scripts/create-demo-data.
 
 ## Quick start
 
-Requires Node.js 20 or newer. Clone the repository, then run:
+Requires Node.js 20 or newer. Install the beta package from npm:
 
 ```sh
-npm install -g .
+npm install -g @itishrishikesh/session-atlas@beta
 session-atlas
 ```
 
-The command opens `http://127.0.0.1:4317` in your browser. For development, `npm start` runs the same app without a global installation.
+The command opens `http://127.0.0.1:4317` in your browser. You can also run `npx @itishrishikesh/session-atlas@beta`. To install from a clone instead, run `npm install -g .`; for development, `npm start` runs the app without a global installation.
 
 ```sh
 session-atlas --port 4321 --no-open
@@ -55,4 +55,4 @@ npm test
 npm start -- --no-open
 ```
 
-The app has no runtime dependencies. `src/sessions.js` discovers and parses sessions, `src/server.js` serves the local API and static UI, and `public/` contains the graph. Licensed under [MIT](LICENSE).
+The app has no runtime dependencies. `src/sessions.js` discovers and parses sessions, `src/server.js` serves the local API and static UI, and `public/` contains the graph. See [npm publishing](docs/publishing.md) for the beta release process. Licensed under [MIT](LICENSE).

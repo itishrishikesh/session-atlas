@@ -4,7 +4,7 @@ Session Atlas is an MIT licensed, local command line tool and browser UI for exp
 
 ## Start
 
-Clone the repository, run `npm install -g .`, then run `session-atlas`. The local UI opens at http://127.0.0.1:4317. Use `--no-open`, `--port`, `--codex-dir`, and `--claude-dir` to customize startup.
+Install the beta with `npm install -g @itishrishikesh/session-atlas@beta`, then run `session-atlas`. The version is 0.0.1-beta.0. The local UI opens at http://127.0.0.1:4317. Use `--no-open`, `--port`, `--codex-dir`, and `--claude-dir` to customize startup.
 
 ## Main capabilities
 
@@ -21,6 +21,7 @@ Clone the repository, run `npm install -g .`, then run `session-atlas`. The loca
 - README.md: overview, installation, features, and privacy.
 - docs/guide.md: controls and session data behavior.
 - docs/demo.md: isolated fictional fixture and media reproduction.
+- docs/publishing.md: npm beta package name, release command, and verification.
 - scripts/create-demo-data.js: generated fictional Codex and Claude Code sessions.
 - LICENSE: MIT license.
 

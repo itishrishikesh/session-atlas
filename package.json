@@ -1,18 +1,48 @@
 {
-  "name": "session-atlas",
-  "version": "0.1.0",
+  "name": "@itishrishikesh/session-atlas",
+  "version": "0.0.1-beta.0",
   "description": "Local interactive graph viewer and session manager for Codex and Claude Code history",
-  "keywords": ["codex", "claude-code", "session-manager", "session-viewer", "graph-view", "local-first", "conversation-history", "developer-tools"],
+  "keywords": [
+    "codex",
+    "claude-code",
+    "session-manager",
+    "session-viewer",
+    "graph-view",
+    "local-first",
+    "conversation-history",
+    "developer-tools"
+  ],
   "homepage": "https://github.com/itishrishikesh/session-atlas#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/itishrishikesh/session-atlas.git" },
-  "bugs": { "url": "https://github.com/itishrishikesh/session-atlas/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itishrishikesh/session-atlas.git"
+  },
+  "bugs": {
+    "url": "https://github.com/itishrishikesh/session-atlas/issues"
+  },
   "type": "module",
-  "files": ["bin/", "src/", "public/", "README.md", "LICENSE"],
-  "bin": { "session-atlas": "./bin/session-atlas.js" },
+  "files": [
+    "bin/",
+    "src/",
+    "public/",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "bin": {
+    "session-atlas": "bin/session-atlas.js"
+  },
   "scripts": {
     "start": "node bin/session-atlas.js",
-    "test": "node --test"
+    "test": "node --test",
+    "prepublishOnly": "npm test"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "license": "MIT"
 }
