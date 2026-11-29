@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: write
+jobs:
+  linux-x64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run build:binary
+      - run: dist/session-atlas --help
+      - run: |
+          mkdir -p dist/release
+          tar -czf dist/release/session-atlas-linux-x64.tar.gz -C dist session-atlas
+          cd dist/release
+          sha256sum session-atlas-linux-x64.tar.gz > SHA256SUMS
+      - run: gh release create "$GITHUB_REF_NAME" dist/release/session-atlas-linux-x64.tar.gz dist/release/SHA256SUMS --prerelease --title "Session Atlas $GITHUB_REF_NAME" --notes "Linux x86_64 standalone beta. See the README for the curl installer."
+        env:
+          GH_TOKEN: ${{ github.token }}

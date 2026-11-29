@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { SessionStore, defaultRoots } from './sessions.js';
 
-const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
+const embeddedAssets = globalThis.__SESSION_ATLAS_ASSETS__;
+const publicDir = embeddedAssets ? '' : fileURLToPath(new URL('../public/', import.meta.url));
 const assets = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
@@ -44,7 +45,8 @@ export async function startServer({ port = 4317, open = true, codexDir, claudeDi
         'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'",
         'X-Content-Type-Options': 'nosniff'
       });
-      fs.createReadStream(path.join(publicDir, asset[0])).pipe(response);
+      if (embeddedAssets) response.end(embeddedAssets[url.pathname]);
+      else fs.createReadStream(path.join(publicDir, asset[0])).pipe(response);
     } catch (error) {
       console.error(error);
       if (!response.headersSent) json(response, 500, { error: 'Internal server error' });

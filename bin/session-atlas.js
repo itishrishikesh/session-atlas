@@ -29,9 +29,7 @@ if (!Number.isInteger(port) || port < 0 || port > 65535) {
   console.error('Port must be an integer from 0 to 65535.');
   process.exit(2);
 }
-try {
-  await startServer({ ...options, port });
-} catch (error) {
+startServer({ ...options, port }).catch(error => {
   console.error(error.message);
   process.exit(1);
-}
+});

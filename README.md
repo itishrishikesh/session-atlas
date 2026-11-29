@@ -18,14 +18,16 @@ All screenshots and GIFs use [fictional demo sessions](scripts/create-demo-data.
 
 ## Quick start
 
-Requires Node.js 20 or newer. Install the beta package from npm:
+Install the **Linux x86_64 beta** from the GitHub Release with one command:
 
 ```sh
-npm install -g @itishrishikesh/session-atlas@beta
+curl -fsSL https://raw.githubusercontent.com/itishrishikesh/session-atlas/v0.0.1-beta.0/scripts/install.sh | bash
 session-atlas
 ```
 
-The command opens `http://127.0.0.1:4317` in your browser. You can also run `npx @itishrishikesh/session-atlas@beta`. To install from a clone instead, run `npm install -g .`; for development, `npm start` runs the app without a global installation.
+The installer downloads the [standalone executable](https://github.com/itishrishikesh/session-atlas/releases/download/v0.0.1-beta.0/session-atlas-linux-x64.tar.gz), verifies its SHA-256 checksum, and places it in `~/.local/bin`. The executable opens `http://127.0.0.1:4317` in your browser and does not require Node.js. If `~/.local/bin` is not on your `PATH`, add it before running `session-atlas`.
+
+On other platforms, clone the repository and run `npm install -g .` with Node.js 20 or newer. For development, `npm start` runs the app without a global installation.
 
 ```sh
 session-atlas --port 4321 --no-open
@@ -55,4 +57,4 @@ npm test
 npm start -- --no-open
 ```
 
-The app has no runtime dependencies. `src/sessions.js` discovers and parses sessions, `src/server.js` serves the local API and static UI, and `public/` contains the graph. See [npm publishing](docs/publishing.md) for the beta release process. Licensed under [MIT](LICENSE).
+The app has no runtime dependencies. `src/sessions.js` discovers and parses sessions, `src/server.js` serves the local API and static UI, and `public/` contains the graph. See [release guide](docs/releasing.md) for the binary build and GitHub Release process. Licensed under [MIT](LICENSE).
